@@ -12,19 +12,19 @@ _Read by every role skill. Top section is yours; everything below the line is re
 <!-- OWNER:END -->
 
 ---
-## Auto facts (synced 2026-11-08)
+## Auto facts (synced 2026-11-15)
 ### What it is / offer
 - Bid marketplace: "A bid marketplace where the price is the price." Operated by Idoneity Marketplace, LLC (planned entity) [bidwell/README.md]
 - For industrial contractors: geo-radius opportunity search, AI-drafted bids ("Bid with Claude"), client-confirmed awards and platform invoicing; "pay 7.25% only when you win" [bidwell/src/app/page.tsx]
 - How it works: map your radius → Bid with Claude → "We confirm with the client" → pay only when you win [bidwell/src/app/page.tsx]
 - Integrates with Idoneity: the contractor's PQF, COI and training records attach to bids [bidwell/src/app/page.tsx]
-- Live hero unchanged: "Find work in your area." Homepage returned 200 on 2026-11-08 [https://bidwell.praesidium-holdings.workers.dev/]
+- Live hero (last read 2026-11-08): "Find work in your area." Homepage returned 200 on 2026-11-15 [https://bidwell.praesidium-holdings.workers.dev/]
 
 ### Customers & market
 - Two sides: small and mid-size industrial contractors; industrial operators and GCs hiring subs [bidwell/src/app/page.tsx]
 - Florida first: the BidNet adapter defaults to FL; demo sources are FL DMS, Brevard County, FPL, Port Canaveral and Mosaic [bidwell/src/lib/ingestion/bidnet.ts; web-search.ts]
 - The PlanetBids adapter targets CA/Western-US municipal agencies; SAM.gov defaults to construction NAICS 236/237/238 [bidwell/src/lib/ingestion/planetbids.ts; sam-gov.ts]
-- No customer, user, bid or award counts in any source. The prod DB is unreachable again (2026-11-08), so it can't be counted [bidwell /api/health]
+- No customer, user, bid or award counts in any source. The prod DB is still unreachable (2026-11-08 and 2026-11-15), so nothing can be counted [bidwell /api/health]
 
 ### Pricing (as published)
 - Success fee, tiered by trailing-12-month awarded volume: Starter 7.25% (<$250k) → Established 5.00% ($250k–$1M) → Anchor 3.00% ($1M+) [bidwell/src/lib/fees.ts; live homepage 2026-11-08]
@@ -38,18 +38,18 @@ _Read by every role skill. Top section is yours; everything below the line is re
 ### Product / tech status
 - Stack: Next.js 16.2.9, React 19.2.4, Tailwind v4, Drizzle, Turso (prod) / SQLite (local), Anthropic SDK (Haiku 4.5 default), Stripe, Leaflet/OSM, Mapbox, Playwright [bidwell/package.json; CLAUDE.md]
 - Hosting: Cloudflare Worker `bidwell` via OpenNext, only at bidwell.praesidium-holdings.workers.dev; bidwell.com is "not yet bound" [bidwell/DEPLOY.md; wrangler.jsonc]
-- **Prod health 2026-11-08 ~22:00 UTC: ok:false, DB not ok, latestMigration null.** It was ok:true on 11-01 after the Turso quota reset. Live /opportunities returns **500 again** [https://bidwell.praesidium-holdings.workers.dev/api/health; live check]
-- Secrets set: job, NextAuth, ingest. Not set: Anthropic, admin, SAM.gov [/api/health]
+- **Prod health 2026-11-15 22:01 UTC: ok:false, DB not ok, latestMigration null. Second straight weekly failure** (also on 11-08; ok:true on 11-01). Live /opportunities still returns **500**. Idoneity CMS, also on Turso, recovered this week; Bidwell did not [https://bidwell.praesidium-holdings.workers.dev/api/health; live check]
+- Secrets set: job, NextAuth, ingest. Not set: Anthropic, admin, SAM.gov (unchanged 11-15) [/api/health]
 - Prod was at migration 0015 on 11-01; repo migration `0016_invites_questions_reminders.sql` is unapplied [bidwell/drizzle/; runs/2026-11-01]
 - Still on Turso; no D1 port in the repo, despite the 2026-10-25 "stay off paid Turso" decision [bidwell/wrangler.jsonc]
 - 17 migrations (0000–0016) and 9 scheduled cron jobs; `run-signal-promotion` is not scheduled [bidwell/drizzle; .github/workflows/cron.yml; docs/AI_OPERATIONS.md]
 - Stubs: AP payment providers (Bill.com, Modern Treasury, BoA CashPro) not wired; Stripe invoicing is stubbed when the key is unset [bidwell/src/lib/ap/providers/index.ts; src/lib/invoicing.ts]
 - Backlog from competitor research: win/loss analytics, contact book, addenda tab, unpublish jobs, RFI log, scope normalization [bidwell/docs/COMPETITOR_RESEARCH_2026-07.md]
-- No commits this week, and no files modified since 2026-11-01 [gitlog-bidwell.txt; file mtimes]
+- No commits this week, and no files modified since 2026-11-01 (re-checked 2026-11-15) [gitlog-bidwell.txt; file mtimes]
 
 ### Sales & marketing activity
 - CTAs: "Book a walkthrough", "Browse open work", "Post a job", and a waitlist ("Add me to the list") [bidwell/src/app/page.tsx]
-- "Book a walkthrough" still opens a mailto to hello@bidwell.com [live homepage 2026-11-08]
+- "Book a walkthrough" opens a mailto to hello@bidwell.com [live homepage 2026-11-08; repo unchanged since]
 - The automated outreach pipeline needs the AI key, which is still unset in prod. It consists of weekly Claude web_search prospect discovery, AI-drafted cold emails and an admin send queue [bidwell/src/lib/outreach/discover.ts; /api/health]
 - No record of sent campaigns, social posts or ad spend [repo-wide]
 
@@ -76,12 +76,12 @@ _Read by every role skill. Top section is yours; everything below the line is re
 - Homepage claims with no data source in the repo: "~70% of the draft kept", "12s average AI bid draft", "submit 5x more bids" [bidwell/src/app/page.tsx]
 
 ## Changed this week
-- **Prod is down again.** /api/health is ok:false with DB not ok (it was ok:true on 11-01), and live /opportunities is 500 again (it was 200 on 11-01). This repeats the 10-18 / 10-25 pattern, and Bidwell is still on Turso [https://bidwell.praesidium-holdings.workers.dev/api/health 2026-11-08]
-- Unchanged: no commits or file changes; Anthropic, admin and SAM.gov secrets still unset; homepage, pricing and the hello@bidwell.com walkthrough mailto are the same
+- Prod DB still down for a second week (ok:false; /opportunities 500), while Idoneity CMS on Turso recovered
+- No commits or file changes in the repo
 
 ## Open questions for Tyler
-- Bidwell's DB went down again within a week of the 11-01 Turso reset (third outage in four weeks). Should Bidwell move to D1 now, and should migration 0016 be applied before or as part of that move?
+- Bidwell's DB is still down a week later, even though Idoneity's Turso DB came back. Should Bidwell move to D1 now, and should migration 0016 be applied before or as part of that move?
 - Are there any real users, posted jobs, bids or awards in the Bidwell DB, or is it all demo data?
-- The site says fees are "billed via Stripe", but the corporate doc keeps billing off until a FL construction attorney signs off. Has that review happened? If not, should the site say "tracked, not billed" until it does?
+- The site says fees are "billed via Stripe", but the corporate doc keeps billing off until a FL construction attorney signs off. Has that review happened? If not, should the site say "tracked, not billed"?
 - Is the $1,200/yr prepay commitment in fees.ts the intended price? And do you own bidwell.com? The walkthrough CTA mails hello@bidwell.com.
 - Which side comes first, contractors or GCs/operators? And what is the first-year target for awarded-contract dollars?
