@@ -12,21 +12,22 @@ _Read by every role skill. Top section is yours; everything below the line is re
 <!-- OWNER:END -->
 
 ---
-## Auto facts (synced 2026-11-15)
+## Auto facts (synced 2026-11-22)
 ### What it is / offer
 - Safety and technical LMS: "Safety and technical training your team will actually finish". Covers course delivery, competency tracking, and completion records that plug into contractor prequalification, "without the enterprise LMS pricing" [arete/README.md]
-- Positioning: "OSHA-anchored competency training that auto-writes the compliance record. Coming soon." [arete/src/app/layout.tsx; https://arete.praesidium-holdings.workers.dev]
+- Positioning: "OSHA-anchored competency training that auto-writes the compliance record. Coming soon." [arete/src/app/layout.tsx]
+- Live headline (2026-11-22): "Arete Lyceum is coming soon." [https://arete.praesidium-holdings.workers.dev]
 - Mechanic: passing a course quiz writes an OSHA training record tied to the course's standard and issues an `ARE-…` certificate [arete/src/lib/lms.ts]
 - Entity:
   - Repo: "Arete, LLC (pending amendment to Arete Lyceum, LLC)" [arete/README.md]
   - Sunbiz: not filed, status "planned" [idoneity-cms/docs/COMPLIANCE_CALENDAR.md]
-  - Live footer: "© 2026 Praesidium Holdings, LLC." [https://arete.praesidium-holdings.workers.dev, last read 2026-11-08; page still 200 on 2026-11-15]
+  - Live footer: "© 2026 Praesidium Holdings, LLC." (re-read 2026-11-22) [https://arete.praesidium-holdings.workers.dev]
 
 ### Customers & market
 - Target: crews of industrial and construction contractors, on a contractor → workers model [arete/src/app/demo/walkthrough.tsx; src/app/admin/page.tsx]
 - Planned buyer roles: Employer Admin, Learning Admin, Instructor, Finance Admin [arete/src/lib/autonomy-policy.ts]
 - Corporate plan is two-sided: contractors pay per worker seat, hiring clients per assigned worker [idoneity-cms/CORPORATE_STRUCTURE.md §4]
-- No real customers named. Waitlist count not read. The waitlist lives in Idoneity's shared DB, which passed its health check again on 2026-11-15 (ok:true; it was failing on 11-08) [arete/src/app/api/waitlist/route.ts; https://idoneity-cms.com/api/health]
+- No real customers named. Waitlist count not read. The waitlist lives in Idoneity's shared DB, which passed its health check on 2026-11-22 [arete/src/app/api/waitlist/route.ts; https://idoneity-cms.com/api/health]
 
 ### Pricing (as published)
 - Live site: no pricing [https://arete.praesidium-holdings.workers.dev]
@@ -38,15 +39,14 @@ _Read by every role skill. Top section is yours; everything below the line is re
 
 ### Product / tech status
 - Stack: Next.js 16.2.9, React 19.2.4, Tailwind 4, Drizzle, zod, SQLite locally / Turso via @libsql/client; Cloudflare Workers via OpenNext [arete/package.json]
-- Worker `arete`, with no custom domain or route [arete/wrangler.jsonc]
-- LMS data shares Idoneity's DB (Turso `idoneity-prod` in prod) [arete/src/db/client.ts]
-  - That DB failed Idoneity's health check on 2026-11-08 and passed on 2026-11-15 (cause not documented) [https://idoneity-cms.com/api/health]
-  - Idoneity's D1 cutover plan (last read 11-08: "ready but inert") does not mention Arete [idoneity-cms/.claude/worktrees/d1-port/docs/D1_CUTOVER.md]
-- Live 2026-11-15: the "Coming soon" page with interest-list form returns 200. There is no `/api/health` route [live check]
+- Worker `arete`, with no custom domain or route; served only at arete.praesidium-holdings.workers.dev [arete/wrangler.jsonc]
+- LMS data shares Idoneity's DB (configured as Turso `idoneity-prod`) [arete/src/db/client.ts]
+  - The 11-22 combine plan says Idoneity CMS prod moved to D1 on 11-15. Arete's client still points at Turso, and no source says how Arete's data is handled in that move [idoneity-cms/.claude/worktrees/ehs-see-your-side/docs/COMBINE_PLAN.md; arete/src/db/client.ts]
+- Live 2026-11-22: the "Coming soon" page with interest-list form returns 200. There is no `/api/health` route [live check]
 - Demo tiles: HazCom 1910.1200, LOTO 1910.147, Fall Protection 1926.501, Hearing 1910.95, Confined Space 1910.146 [arete/src/app/demo/walkthrough.tsx]
 - Open TODO: provision Turso `arete-autonomy-prod` and the Worker secrets. Until then, DB-backed autonomy routes return 500 on Workers [arete/CLOUDFLARE_TODO.md]
 - Cron (GitHub Actions): daily cert-expiring sweep; weekly Friday cohort-health digest [arete/.github/workflows/cron.yml]
-- Dormant: no commits since ~2026-08-08 (tag v1.0.0), and no files modified since 2026-11-01 (re-checked 2026-11-15) [gitlog-arete.txt; file mtimes]
+- Dormant: no commits since ~2026-08-08 (tag v1.0.0), and no files modified since 2026-11-01 (re-checked 2026-11-22) [gitlog-arete.txt; file mtimes]
 
 ### Sales & marketing activity
 - The only live channel is the waitlist form (source `arete-coming-soon`). Signups go to the shared `waitlist_signups` table, managed in Idoneity admin [arete/src/app/api/waitlist/route.ts]
@@ -70,17 +70,17 @@ _Read by every role skill. Top section is yours; everything below the line is re
 - Autonomy: course publishing, refunds and write-offs need approval; automatic credential issuance is on by default [arete/src/lib/autonomy-policy.ts]
 - Liability plan: training-delivery E&O (estimated $800–$1,500/yr) plus content provenance logs [idoneity-cms/CORPORATE_STRUCTURE.md §4]
 - Name chosen to avoid conflict with Areté Associates; the Sunbiz amendment to "Arete Lyceum, LLC" is pending [idoneity-cms/CORPORATE_STRUCTURE.md]
-- HazCom 2024 compliance date for substances (labels, written program, training) is 2026-11-20, extended from 2026-07-20 by the 2026-01-15 final rule; mixtures by 2027-11-19. Relevant to the HazCom 1910.1200 demo course [https://www.federalregister.gov/documents/2026/01/15/2026-00653/hazard-communication-standard; https://www.jacksonlewis.com/insights/countdown-compliance-employer-preparations-nov-2026-osha-hazcom-deadlines]
+- **HazCom 2024: the substance compliance date (labels, written program, training) passed on 2026-11-20 and is now in effect**; mixtures by 2027-11-19. Relevant to the HazCom 1910.1200 demo course [https://www.federalregister.gov/documents/2026/01/15/2026-00653/hazard-communication-standard]
 - Training-record retention rule relevant to the product: OSHA injury logs are kept 5 years (29 CFR 1904.33) [idoneity-ehs/marketing/proposals/2026-11-03/fixtures/source-retention-1904-33.md]
 
 ## Changed this week
-- The shared Idoneity DB that holds Arete's waitlist passed its health check again (failing on 11-08)
-- HazCom 2024 substance compliance date (2026-11-20) noted; it is relevant to the HazCom demo course
+- The combine plan says Idoneity CMS prod (the DB Arete shares) moved to D1 on 11-15. Arete's config still points at Turso, and no source covers Arete in that move
+- HazCom 2024 substance compliance date (11-20) has passed; it is relevant to the HazCom demo course
 - No commits or file changes in the repo
 
 ## Open questions for Tyler
-- If Idoneity moves to D1, should Arete's waitlist and LMS data move with it or get their own DB? The cutover plan doesn't cover Arete.
+- If Idoneity CMS is now on D1, where do Arete's waitlist and LMS data live? Its config still points at the shared Turso DB, and no plan covers Arete.
+- With Idoneity becoming "one integrated system" with a module catalog, does Arete stay a separate brand or become a training module in that catalog?
 - Is the $5 + $3 per user per month plan in CORPORATE_STRUCTURE.md still the intended pricing, or will it be per course or per cohort?
-- When should Arete launch relative to the other brands, and on which domain? There have been no commits since August.
-- Is an OSHA Outreach (10/30) authorization or any accreditation (IACET/CEU) planned? The copy promises "what the regulator expects".
-- Has the Sunbiz filing or amendment for Arete Lyceum, LLC been started?
+- When should Arete launch, and on which domain? It still runs on the praesidium-holdings workers.dev address with a Praesidium footer, the thing you asked EHS to stop showing.
+- Is an OSHA Outreach (10/30) authorization or any accreditation (IACET/CEU) planned? And has the Sunbiz filing or amendment for Arete Lyceum, LLC been started?
